@@ -1,0 +1,3 @@
+User-agent: *
+Allow: /
+Sitemap: https://aimirah-mixtape.vercel.app/sitemap.xml

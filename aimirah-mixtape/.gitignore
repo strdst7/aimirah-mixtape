@@ -1,0 +1,15 @@
+node_modules/
+dist/
+build/
+.vercel/
+.netlify/
+.env
+.env.*
+!.env.example
+*.local
+.DS_Store
+*.log
+
+# GSD local install (regenerate with: npx @opengsd/gsd-core@latest --local --claude --pi)
+.claude/
+.pi/

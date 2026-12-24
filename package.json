@@ -1,0 +1,22 @@
+{
+  "name": "aimirah-mixtape-repo",
+  "private": true,
+  "version": "1.0.0",
+  "type": "module",
+  "description": "aimirah.mixtape — the Claude Code component catalogue UI, with the minimal @aimirah/shared workspace package it builds against.",
+  "scripts": {
+    "test": "vitest run",
+    "build": "npm run build --workspaces --if-present",
+    "typecheck": "npm run typecheck --workspaces --if-present"
+  },
+  "devDependencies": {
+    "vitest": "^5.1.0"
+  },
+  "engines": {
+    "node": ">=20"
+  },
+  "workspaces": [
+    "shared",
+    "aimirah-mixtape"
+  ]
+}
