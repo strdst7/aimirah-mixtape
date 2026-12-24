@@ -24,7 +24,7 @@ by Daniel (San) Ávila (MIT). Live at <https://aimirah-mixtape.vercel.app/>.
 | Field | Source |
 | --- | --- |
 | Components (2,130 rows) | `src/data/catalog-data.json`, generated from the upstream git tree at commit `43fe0c7` on 2026-12-23 by `scripts/build-catalog.mjs` |
-| Snapshot stats (downloads, SkillSpector, trending, jobs) | carried over from the upstream snapshot of 2026-10-19 in `src/data/catalogSnapshot.json` / `src/data/catalog-stats.json`; they have no upstream data source and are labelled as snapshot data |
+| Snapshot stats (downloads, SkillSpector, trending) | carried over from the upstream snapshot of 2026-10-19 in `src/data/catalogSnapshot.json` / `src/data/catalog-stats.json`; they have no upstream data source and are labelled as snapshot data. The jobs board carried in `catalog-stats.json` is not surfaced: the Jobs view was removed from the app |
 | Install flags | upstream `claude-code-templates` CLI v1.34.3 |
 | Path verification | `src/data/upstream-manifest.json` — all 2,130 paths derived from the pinned tree at commit `43fe0c7e06d3d4fdc85615b780a78ff16c50b568` on 2026-12-23 |
 | Plugins (17) | upstream `cli-tool/components/plugins/*/source.json`; repo, commit, licence and stars read from GitHub on 2026-12-22 |
@@ -91,8 +91,8 @@ It rewrites `src/data/catalog-data.json`, `src/data/catalog-stats.json` and
 `src/data/upstream-manifest.json`, pinning the checkout's HEAD commit and refusing a
 dirty checkout. Components without an upstream description keep an empty string —
 this site does not write copy for them. Snapshot-only fields (downloads, SkillSpector,
-trending, jobs) are joined by path from `src/data/catalogSnapshot.json` and labelled
-as snapshot data in the UI.
+trending) are joined by path from `src/data/catalogSnapshot.json` and labelled as
+snapshot data in the UI.
 
 ## Static files
 

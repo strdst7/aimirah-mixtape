@@ -555,6 +555,33 @@ describe('Side B · Thirty Agents', () => {
   });
 });
 
+describe('Jobs view removed and source link points at this repo', () => {
+  const read = (rel: string) => readFileSync(join(srcDir, rel), 'utf8');
+
+  it('nothing routes to or renders a jobs view', () => {
+    const app = read('App.tsx');
+    expect(app).not.toContain("view: 'jobs'");
+    expect(app).not.toContain('JobsView');
+    expect(app).not.toContain('JobsSidebar');
+    expect(app).not.toContain('selectedJob');
+    expect(read('types/catalog.ts')).not.toContain("view: 'jobs'");
+    expect(read('components/SecondaryViews.tsx')).not.toContain('JobsView');
+    expect(read('components/SecondaryViews.tsx')).not.toContain('JobsSidebar');
+    expect(read('components/HomeStats.tsx')).not.toContain('Open Roles');
+    expect(read('components/HomeStats.tsx')).not.toContain('JOBS_DATA');
+    expect(read('data/catalog.ts')).not.toContain('JOBS_DATA');
+  });
+
+  it('the site-source link names strdst7/aimirah-mixtape, not aimirah.me', () => {
+    const grid = read('components/ComponentGrid.tsx');
+    expect(grid).toContain('href="https://github.com/strdst7/aimirah-mixtape"');
+    expect(grid).toContain('strdst7/aimirah-mixtape');
+    // No source file may still send people to the old monorepo path.
+    const files = ['App.tsx', 'components/ComponentGrid.tsx', 'components/SecondaryViews.tsx'];
+    for (const f of files) expect(read(f), f).not.toContain('aimirah.me');
+  });
+});
+
 describe('Referee 2 audit fixes: copy matches what the code actually does', () => {
   const read = (rel: string) => readFileSync(join(srcDir, rel), 'utf8');
 

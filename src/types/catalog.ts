@@ -119,21 +119,6 @@ export interface CountryStat {
   percentage: number;
 }
 
-export interface JobPosting {
-  id: string;
-  company: string;
-  position: string;
-  location: string;
-  remote: boolean;
-  salary: string;
-  description: string;
-  applyUrl: string;
-  source: string;
-  postedAt: string;
-  tags: string[];
-  companyIcon?: string;
-}
-
 export type ActiveRoute =
   | { view: 'browse'; typePlural: ComponentTypePlural }
   | { view: 'detail'; item: CatalogItem; fromType: ComponentTypePlural }
@@ -141,5 +126,4 @@ export type ActiveRoute =
   | { view: 'plugins' }
   | { view: 'research' }
   | { view: 'agents30' }
-  | { view: 'trending' }
-  | { view: 'jobs' };
+  | { view: 'trending' };

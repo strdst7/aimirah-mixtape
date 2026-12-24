@@ -13,7 +13,6 @@ import {
   CartState,
   CatalogItem,
   ComponentTypePlural,
-  JobPosting,
   MixtapeCollection,
   SavedComponentRef,
 } from './types/catalog';
@@ -42,8 +41,6 @@ import { ComponentDetailView } from './components/ComponentDetailView';
 import { StackBuilderSidebar } from './components/StackBuilderSidebar';
 import { SearchModal } from './components/SearchModal';
 import {
-  JobsSidebar,
-  JobsView,
   MyMixtapesView,
   PluginsView,
   SpecModal,
@@ -97,7 +94,6 @@ export function App() {
   const [searchOpen, setSearchOpen] = useState(false);
   const [stackOpen, setStackOpen] = useState(false);
   const [specModal, setSpecModal] = useState<'llms' | 'openapi' | 'docs' | null>(null);
-  const [selectedJob, setSelectedJob] = useState<JobPosting | null>(null);
   const [toast, setToast] = useState<string | null>(null);
 
   // Storage is untrusted: validate shapes instead of spreading whatever is
@@ -663,30 +659,6 @@ export function App() {
 
           <button
             type="button"
-            onClick={() => navigate({ view: 'jobs' })}
-            title="Jobs"
-            className={`w-full flex items-center gap-3 px-3 py-2 rounded text-[13px] font-mono transition-all cursor-pointer border ${
-              route.view === 'jobs'
-                ? 'bg-[var(--color-accent)]/14 text-[var(--color-accent)] border-[var(--color-accent)]/40 font-semibold'
-                : 'text-[var(--color-text-secondary)] hover:text-[var(--color-text-primary)] hover:bg-[var(--color-surface-2)] border-transparent'
-            }`}
-          >
-            <svg className="w-4 h-4 shrink-0" fill="none" viewBox="0 0 24 24" stroke="currentColor" strokeWidth="1.6">
-              <rect x="2" y="7" width="20" height="14" rx="2" ry="2" />
-              <path d="M16 7V5a2 2 0 00-2-2h-4a2 2 0 00-2 2v2" />
-            </svg>
-            {!sidebarCollapsed && (
-              <>
-                <span className="truncate">Jobs</span>
-                <span className="ml-auto text-[9px] font-mono font-bold uppercase tracking-wider bg-orange-500/15 text-orange-400 px-1.5 py-0.5 rounded">
-                  New
-                </span>
-              </>
-            )}
-          </button>
-
-          <button
-            type="button"
             onClick={() => setSpecModal('docs')}
             title="CLI Docs"
             className="w-full flex items-center gap-3 px-3 py-2 rounded text-[13px] font-mono text-[var(--color-text-secondary)] hover:text-[var(--color-text-primary)] hover:bg-[var(--color-surface-2)] transition-all cursor-pointer"
@@ -896,8 +868,7 @@ export function App() {
         )}
 
         {catalogStatus === 'ready' && route.view === 'browse' && (
-          <div className="flex min-h-0">
-            <div className="flex-1 min-w-0">
+          <div className="min-w-0">
               {/* ── TOP PLATE: engraved wordmark + instrument cluster ── */}
               <div className="px-5 md:px-6 pt-5 pb-2">
                 <Faceplate className="brushed overflow-hidden" >
@@ -1024,15 +995,6 @@ export function App() {
                 onLoadCollectionToStack={handleLoadCollectionToStack}
                 onNotify={notify}
               />
-            </div>
-
-            {/* Right Sticky Jobs Rail on XL Screens */}
-            <aside className="hidden xl:flex flex-col w-[260px] shrink-0 border-l border-[var(--color-border)] sticky top-14 h-[calc(100vh-3.5rem)] overflow-y-auto bg-[var(--color-surface-0)]">
-              <JobsSidebar
-                onViewAllJobs={() => navigate({ view: 'jobs' })}
-                onSelectJob={(job) => setSelectedJob(job)}
-              />
-            </aside>
           </div>
         )}
 
@@ -1088,7 +1050,6 @@ export function App() {
           />
         )}
 
-        {route.view === 'jobs' && <JobsView onSelectJob={(job) => setSelectedJob(job)} />}
 
         {/* ── BOTTOM PLATE: manufacturer nameplate ── */}
         <footer className="brushed bg-[var(--color-surface-1)] border-t-2 border-[var(--color-border-strong)] mt-2 shadow-[0_-2px_8px_rgba(0,0,0,.12)]">
@@ -1199,70 +1160,6 @@ export function App() {
 
       {/* Docs / llms.txt / openapi.json Modal */}
       <SpecModal kind={specModal} onClose={() => setSpecModal(null)} onNotify={notify} />
-
-      {/* Job Detail Modal */}
-      {selectedJob && (
-        <div
-          className="fixed inset-0 z-50 flex items-center justify-center p-4 bg-black/65 backdrop-blur-xs"
-          onClick={() => setSelectedJob(null)}
-        >
-          <div
-            className="w-full max-w-xl rounded-2xl border border-[var(--color-border)] bg-[var(--color-surface-1)] p-6 shadow-2xl animate-fade-in-up"
-            onClick={(e) => e.stopPropagation()}
-          >
-            <div className="flex items-start justify-between gap-3 mb-4">
-              <div>
-                <span className="font-mono text-xs text-[var(--color-accent)] font-bold">
-                  {selectedJob.company} · {selectedJob.location}
-                </span>
-                <h3 className="font-mono text-lg font-bold text-[var(--color-text-primary)] mt-1">
-                  {selectedJob.position}
-                </h3>
-              </div>
-              <button
-                type="button"
-                onClick={() => setSelectedJob(null)}
-                className="text-sm font-mono text-[var(--color-text-tertiary)] hover:text-[var(--color-text-primary)] cursor-pointer"
-              >
-                ✕
-              </button>
-            </div>
-
-            <p className="text-sm text-[var(--color-text-secondary)] leading-relaxed mb-5">
-              {selectedJob.description}
-            </p>
-
-            <div className="flex flex-wrap gap-1.5 mb-6">
-              {selectedJob.tags.map((tag) => (
-                <span
-                  key={tag}
-                  className="font-mono text-xs px-2.5 py-1 rounded bg-[var(--color-surface-2)] text-[var(--color-text-secondary)] border border-[var(--color-border)]"
-                >
-                  {tag}
-                </span>
-              ))}
-            </div>
-
-            <div className="flex items-center justify-end gap-2.5">
-              <button
-                type="button"
-                onClick={() => setSelectedJob(null)}
-                className="px-4 py-2 rounded-lg border border-[var(--color-border)] text-xs font-mono text-[var(--color-text-secondary)] cursor-pointer"
-              >
-                Close
-              </button>
-              <a
-                href={selectedJob.applyUrl}
-                target="_blank"
-                rel="noopener noreferrer"
-                className="px-4 py-2 rounded-lg bg-[var(--color-accent)] hover:bg-[var(--color-accent-hover)] text-white text-xs font-mono font-semibold"
-              >
-                Apply on {selectedJob.source} ↗
-              </a>
-            </div>
-          </div>
-        </div>
-      )}
 
       {/* Toast Feedback Banner */}
       {toast && (
