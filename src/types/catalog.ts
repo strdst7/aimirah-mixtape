@@ -140,5 +140,6 @@ export type ActiveRoute =
   | { view: 'my-mixtapes' }
   | { view: 'plugins' }
   | { view: 'research' }
+  | { view: 'agents30' }
   | { view: 'trending' }
   | { view: 'jobs' };

@@ -37,6 +37,7 @@ import {
 import { HomeStats } from './components/HomeStats';
 import { ComponentGrid } from './components/ComponentGrid';
 import { ResearchView } from './components/ResearchView';
+import { ThirtyAgentsView } from './components/ThirtyAgentsView';
 import { ComponentDetailView } from './components/ComponentDetailView';
 import { StackBuilderSidebar } from './components/StackBuilderSidebar';
 import { SearchModal } from './components/SearchModal';
@@ -574,6 +575,31 @@ export function App() {
             )}
           </button>
 
+          {/* Thirty Agents side */}
+          <button
+            type="button"
+            onClick={() => navigate({ view: 'agents30' })}
+            title="Side B — Thirty Agents, a course by Fareed Khan"
+            className={`w-full flex items-center gap-3 px-3 py-2 rounded text-[13px] font-mono transition-all cursor-pointer border ${
+              route.view === 'agents30'
+                ? 'bg-[var(--color-accent)]/14 text-[var(--color-accent)] border-[var(--color-accent)]/40 font-semibold'
+                : 'text-[var(--color-text-secondary)] hover:text-[var(--color-text-primary)] hover:bg-[var(--color-surface-2)] border-transparent hover:border-[var(--color-border)]'
+            }`}
+          >
+            <svg className="w-4 h-4 shrink-0" fill="none" viewBox="0 0 24 24" stroke="currentColor" strokeWidth="1.6">
+              <circle cx="12" cy="12" r="3" />
+              <path strokeLinecap="round" d="M12 2v4M12 18v4M2 12h4M18 12h4M5 5l2.8 2.8M16.2 16.2L19 19M19 5l-2.8 2.8M7.8 16.2L5 19" />
+            </svg>
+            {!sidebarCollapsed && (
+              <>
+                <span className="truncate">Thirty Agents</span>
+                <span className="ml-auto text-[9px] font-mono font-bold uppercase tracking-wider bg-violet-500/15 text-violet-400 px-1.5 py-0.5 rounded">
+                  Side B
+                </span>
+              </>
+            )}
+          </button>
+
           {/* Plugins */}
           <button
             type="button"
@@ -823,7 +849,7 @@ export function App() {
         </header>
 
         {/* Active View Content */}
-        {(catalogStatus !== 'ready' && route.view !== 'plugins' && route.view !== 'research') && (
+        {(catalogStatus !== 'ready' && route.view !== 'plugins' && route.view !== 'research' && route.view !== 'agents30') && (
           <div className="px-5 md:px-6 py-8" role="status" aria-live="polite">
             {catalogStatus === 'loading' ? (
               <div className="max-w-5xl">
@@ -1049,6 +1075,8 @@ export function App() {
         {route.view === 'plugins' && <PluginsView onNotify={notify} />}
 
         {route.view === 'research' && <ResearchView onNotify={notify} />}
+
+        {route.view === 'agents30' && <ThirtyAgentsView onNotify={notify} />}
 
         {catalogStatus === 'ready' && route.view === 'trending' && (
           <TrendingView
