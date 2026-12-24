@@ -100,6 +100,7 @@ snapshot data in the UI.
 
 - `public/catalog.json` — every component with `upstreamUrl` and `installCommand`
 - `public/thirty-agents.json` — Side B · Thirty Agents chapter list
+- `index.html` crawlable shell — `node scripts/prerender-shell.mjs` (`npm run generate:shell`) writes a plain-HTML header, H1 and sections between the `<!-- shell:start -->` / `<!-- shell:end -->` markers inside `<div id="root">`. The single-file app is client-rendered, so the shell gives crawlers real copy; React's `createRoot()` replaces it on mount. The copy is generated from `catalog-meta.json`, `researchSide.json` and `thirtyAgents.json`, so counts cannot drift.
 - `public/llms.txt` — plain-text index for agents
 - `public/openapi.json` — contract for the two files above
 - `public/robots.txt`, `public/sitemap.xml` — pointing at the Vercel deployment
@@ -110,7 +111,7 @@ snapshot data in the UI.
 npm ci
 npm test           # vitest: tests/mixtape-catalog.test.ts + tests/shared-storage.test.ts (45 tests)
 npm run typecheck
-npm run build      # prebuild regenerates public/*, then tsc + vite build + check-budget
+npm run build      # prebuild regenerates public/* and the index.html shell, then tsc + vite build + check-budget
 npm run dev        # vite dev server
 ```
 
