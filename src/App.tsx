@@ -23,7 +23,7 @@ import {
   isArrayOf,
   isObject,
   safeJsonParse,
-} from '@aimirah/shared/storage';
+} from '@/lib/storage';
 import {
   CassetteWindow,
   Faceplate,

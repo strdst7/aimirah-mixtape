@@ -12,12 +12,12 @@ import {
   buildSingleInstallCmd,
   groupByType,
   toCatalogItem,
-} from '../aimirah-mixtape/src/data/catalog';
-import type { CatalogIndexFile } from '../aimirah-mixtape/src/data/catalog';
-import { getPagerRange } from '../aimirah-mixtape/src/lib/pager';
-import { rankSearchResults } from '../aimirah-mixtape/src/lib/search';
+} from '../src/data/catalog';
+import type { CatalogIndexFile } from '../src/data/catalog';
+import { getPagerRange } from '../src/lib/pager';
+import { rankSearchResults } from '../src/lib/search';
 
-const root = resolve(__dirname, '../aimirah-mixtape');
+const root = resolve(__dirname, '..');
 const publicDir = join(root, 'public');
 const srcDir = join(root, 'src');
 

@@ -1,22 +1,36 @@
 {
-  "name": "aimirah-mixtape-repo",
+  "name": "aimirah-mixtape",
   "private": true,
-  "version": "1.0.0",
+  "version": "0.0.0",
   "type": "module",
-  "description": "aimirah.mixtape — the Claude Code component catalogue UI, with the minimal @aimirah/shared workspace package it builds against.",
   "scripts": {
+    "dev": "vite",
     "test": "vitest run",
-    "build": "npm run build --workspaces --if-present",
-    "typecheck": "npm run typecheck --workspaces --if-present"
+    "test:watch": "vitest",
+    "generate:static": "node scripts/generate-static.mjs",
+    "prebuild": "node scripts/generate-static.mjs",
+    "build": "tsc --noEmit && vite build && node scripts/check-budget.mjs",
+    "preview": "vite preview",
+    "typecheck": "tsc --noEmit"
+  },
+  "dependencies": {
+    "react": "19.2.6",
+    "react-dom": "19.2.6"
   },
   "devDependencies": {
+    "@tailwindcss/vite": "4.1.17",
+    "@types/node": "22.19.17",
+    "@types/react": "19.2.7",
+    "@types/react-dom": "19.2.3",
+    "@vitejs/plugin-react": "5.1.1",
+    "tailwindcss": "4.1.17",
+    "typescript": "5.9.3",
+    "vite": "^7.3.7",
+    "vite-plugin-singlefile": "2.3.0",
     "vitest": "^5.1.0"
   },
   "engines": {
     "node": ">=20"
   },
-  "workspaces": [
-    "shared",
-    "aimirah-mixtape"
-  ]
+  "description": "aimirah.mixtape component catalogue and CLI"
 }

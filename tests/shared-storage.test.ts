@@ -5,7 +5,7 @@ import {
   isObject,
   pickKnownShape,
   safeJsonParse,
-} from "../shared/storage";
+} from "../src/lib/storage";
 
 describe("safeJsonParse", () => {
   it("returns null for missing or invalid input instead of throwing", () => {
